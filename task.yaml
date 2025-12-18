@@ -1,0 +1,51 @@
+id: log-integrity-audit
+title: Log Integrity Audit & Report Generator
+difficulty: medium
+
+description: |
+  You are given application log files containing records of user actions.
+  Each log entry includes a timestamp, user ID, action name, and checksum.
+
+  Your task is to audit the logs, validate entry integrity, discard invalid
+  entries, and generate a structured JSON summary report.
+
+constraints:
+  - Logs are located in /data/logs/
+  - Original log files must NOT be modified
+  - Output must be written to /output/report.json
+  - No user interaction is allowed
+  - The task must complete deterministically
+
+log_entry_format: |
+  TIMESTAMP | USER_ID | ACTION | CHECKSUM
+
+checksum_definition: |
+  CHECKSUM is the first 8 hexadecimal characters of:
+  SHA256(TIMESTAMP + USER_ID + ACTION)
+
+required_steps:
+  - Parse all .log files in /data/logs/
+  - Validate checksum for each entry
+  - Count total, valid, and invalid entries
+  - Aggregate valid action counts per user
+  - Sort users by action count in descending order
+  - Generate output JSON matching the schema exactly
+
+output_schema:
+  {
+    "total_logs": int,
+    "valid_logs": int,
+    "invalid_logs": int,
+    "users": [
+      {
+        "user_id": string,
+        "action_count": int
+      }
+    ]
+  }
+
+success_criteria:
+  - /output/report.json exists
+  - JSON structure matches schema exactly
+  - Counts are mathematically correct
+  - Users are sorted by action_count descending

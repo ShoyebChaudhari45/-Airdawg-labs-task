@@ -1,0 +1,4 @@
+2024-01-01T10:00:00 | user1 | login | 9d5e3ec1
+2024-01-01T10:01:00 | user2 | upload | 0d2b8a91
+2024-01-01T10:02:00 | user1 | logout | 3f9a2e77
+2024-01-01T10:03:00 | user3 | login | invalid123
